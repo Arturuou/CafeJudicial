@@ -132,25 +132,6 @@
       color:var(--ink); box-shadow:0 0 0 1px var(--line) inset;
     }
 
-    /* ===== Equipo: tipografías y subtítulos ===== */
-    #equipo h3{
-      /* CAMBIO: Tipografía Sans Serif heredada */
-      font-family: inherit;
-      font-weight:700;
-      line-height:1.25;
-      letter-spacing:.2px;
-      margin-bottom:6px;
-    }
-    #equipo h4.discreet{
-      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-      font-weight:700;        /* negrita */
-      text-transform:none;   /* sin MAYÚSCULAS forzadas */
-      letter-spacing:0;
-      font-size:14px;         /* 13px si los quieres más discretos */
-      color:#3A2415;
-      margin:8px 0 4px;
-    }
-
     /* ===== HERO ===== */
     .hero{
       position:relative;
@@ -236,13 +217,6 @@
     .ul-bulleted{ list-style:disc; padding-left:1.2rem; margin:8px 0 0 }
     .ul-bulleted li{ margin-bottom:8px }
 
-    /* EQUIPO extras */
-    .team-grid{display:grid;gap:16px}
-    @media (min-width:860px){ .team-grid{grid-template-columns:repeat(2,1fr)} }
-    .team-card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;background:#FFF;border:1px solid var(--line);border-radius:14px;padding:14px}
-    .team-avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
-    .tag{display:inline-block;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);margin-right:6px;margin-top:4px}
-
     /* Testimonios */
     .section-testimonials{padding:48px 0;border-top:1px solid var(--line);background:var(--panel)}
     .ts-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -292,16 +266,6 @@
       html{ scroll-behavior: auto; }
     }
 
-    /* ===== Mejora equipo (Emilio más grande) ===== */
-    .avatar-xl{
-      width:min(92vw, 340px);
-      height:min(92vw, 340px);
-      border-radius:14px; object-fit:cover; border:1px solid var(--line);
-    }
-    .brand-uc{
-      height:120px; width:auto; opacity:.95;
-    }
-
     /* ===== Acordeones / contenido colapsable ===== */
     details.card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px }
     details.card + details.card{ margin-top:10px }
@@ -310,8 +274,6 @@
     details.card summary::after{ content:"+"; font-size:20px; line-height:1; color:var(--ink) }
     details.card[open] summary::after{ content:"–" }
     details.card .content{ margin-top:10px }
-    /* details internos más livianos dentro de .card */
-    .card details.card{ border-radius:10px; padding:10px 12px }
   </style>
 </head>
 <body>
@@ -341,7 +303,7 @@
         <a href="defensa-medica/">Defensa Médica</a>
         <a href="marcas/">Marcas</a>
         <a href="#popup">Pop-Up Café Judicial®</a>
-        <a href="#equipo">Equipo</a>
+        <a href="#enfoque">Enfoque</a>
         <a href="#testimonios">Lo que dicen</a>
         <a href="#proximamente">Próximamente</a>
         <a href="#faq">FAQ</a>
@@ -537,88 +499,19 @@
       </div>
     </section>
 
-    <section id="equipo" aria-labelledby="equipo-h">
-      <div class="kicker">Quiénes somos</div>
-      <h2 id="equipo-h">Nuestro equipo</h2>
+    <section id="enfoque" aria-labelledby="enfoque-h">
+      <div class="kicker">Nuestro enfoque</div>
+      <h2 id="enfoque-h">Todo parte con una pregunta</h2>
       <p class="lead">
-        Café Judicial® une el mundo legal y la gestión estratégica. Dos amigos que creen que las conversaciones
-        difíciles pueden volverse más claras y cercanas… con un café al medio.
+        ¿Qué significa esta cláusula de mi contrato de arriendo? ¿Por dónde empiezo a tramitar una herencia?
       </p>
-
-      <div class="cards">
-        <article class="card" style="text-align:center">
-          <img src="IMG_8542.jpeg" alt="Luis Emilio Bobadilla — fotografía" class="avatar-xl">
-          <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px">
-            <h3 style="margin:0;line-height:1.25">
-              Luis Emilio Bobadilla Cofré — Abogado,<br>Pontificia Universidad Católica de Chile
-            </h3>
-            <img src="IMG_8589.jpeg" alt="Logo Pontificia Universidad Católica de Chile" class="brand-uc">
-          </div>
-          <span class="tag">Socio fundador</span>
-          <span class="tag">Lidera la asesoría legal</span>
-
-          <details class="card" style="margin-top:10px">
-            <summary>Ver perfil completo</summary>
-            <div class="content">
-              <p class="lead" style="text-align:left">
-                Egresado y Licenciado en Derecho por la Pontificia Universidad Católica de Chile, una de las
-                universidades más prestigiosas del país. Con <strong>más de 15 años de trayectoria</strong> ha
-                ejercido en el ámbito <strong>penal, civil y de familia</strong>, combinando litigación,
-                redacción de documentos y acompañamiento cercano a personas y organizaciones.
-              </p>
-              <p class="lead" style="text-align:left">
-                En el sector público se desempeñó como <strong>fiscal adjunto</strong> en la
-                <strong>Fiscalía Metropolitana Sur</strong>, participando en miles de causas penales y
-                trabajando directamente con víctimas, jueces y equipos de investigación. Fue además abogado de la
-                <strong>Municipalidad de Macul</strong>, donde brindó asesoría a autoridades, vecinos y
-                comunidades en materias civiles, administrativas y comunitarias.
-              </p>
-              <p class="lead" style="text-align:left">
-                En el ámbito privado ha acompañado a <strong>emprendedores, pymes y familias</strong> en la
-                resolución de conflictos, en la <strong>redacción de contratos y escrituras</strong>, y en la
-                defensa de sus derechos en tribunales. También ha dictado <strong>capacitaciones</strong> a
-                profesionales sobre ética, derecho y gestión pública.
-              </p>
-              <p class="lead" style="font-weight:700">En Café Judicial® es el <strong>rostro principal de la asesoría legal</strong>: escucha, orienta y entrega soluciones claras.</p>
-              <p class="lead" style="font-style:italic">“El derecho no tiene por qué ser enredado: mi foco es que salgas con claridad y tranquilidad.”</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="card" style="text-align:center">
-          <img src="IMG_MARIELA.jpeg" alt="Mariela Henríquez — fotografía"
-               style="width:180px;height:180px;border-radius:50%;object-fit:cover;margin:0 auto 12px;display:block;border:1px solid var(--line);">
-          <h3 style="margin-bottom:6px">Mariela Henríquez — Diseñadora Industrial y Gráfica</h3>
-          <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:4px">
-            <span class="tag">Logos e identidad de marca</span>
-            <span class="tag">Diseño &amp; contenidos</span>
-          </div>
-
-          <details class="card" style="margin-top:10px; text-align:left">
-            <summary>Ver perfil completo</summary>
-            <div class="content">
-              <h4 class="discreet">Qué hace</h4>
-              <p class="lead">
-                Diseña identidades de marca y logos (paleta, tipografías, sistema gráfico y usos).
-                Desarrolla brand kits y manuales de aplicación para un uso consistente online y offline.
-                Produce piezas para web, redes sociales y material impreso (presentaciones, fichas, plantillas, señalética).
-                Aplica legal design para que documentos y propuestas de los clientes sean claros y fáciles de leer.
-                Coordina producción con proveedores cuando se requieren impresos o soportes físicos.
-              </p>
-
-              <h4 class="discreet">Sello</h4>
-              <p class="lead">Convierte información compleja en piezas simples y elegantes, priorizando legibilidad y coherencia de marca.</p>
-
-              <h4 class="discreet">Trayectoria destacada</h4>
-              <p class="lead">Identidad y sistemas visuales, retail/visual merchandising y campañas de comunicación; gestión y calendario de contenidos para marcas y PYMES.</p>
-
-              <h4 class="discreet">Frase</h4>
-              <p class="lead" style="font-style:italic">“Mi trabajo es que todo se entienda de una mirada: claro, ordenado y con carácter.”</p>
-            </div>
-          </details>
-        </article>
-      </div>
+      <p class="lead">
+        En <strong>Café Judicial®</strong> puedes contarnos lo que te preocupa con tus propias palabras.
+        Te escuchamos, revisamos contigo los antecedentes y te explicamos en lenguaje sencillo
+        <strong>qué opciones tienes y cómo seguir</strong>.
+      </p>
     </section>
+
     <section id="testimonios" class="section-testimonials" aria-labelledby="testimonios-h">
       <div class="ts-wrap">
         <div class="kicker">Prueba social</div>
