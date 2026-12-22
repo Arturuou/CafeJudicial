@@ -70,7 +70,6 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .sec-head{text-align:center;margin-bottom:clamp(2.1rem,3vw,3rem)}
 .sec-head .eyebrow{justify-content:center;margin-bottom:.8rem}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.service.tax{grid-column:2}
 .service{display:flex;position:relative;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:var(--white);padding:clamp(1.45rem,2.3vw,2.1rem);transition:box-shadow .22s,transform .22s,border-color .22s}
 .service>.icon,dialog>.icon{width:37px;height:37px;color:#a56a24;stroke-width:1.32;margin-bottom:1.15rem}
 .service h3{font-size:clamp(1.4rem,1.85vw,1.7rem)}
@@ -111,6 +110,16 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .invitation p:not(.eyebrow){max-width:66ch;margin-top:1rem;color:var(--muted);font-size:1.075rem}
 .invitation .actions{flex-direction:column;align-items:stretch}
 .invitation h2{text-wrap:pretty}
+
+/* Primera consulta */
+.consultation{max-width:none;gap:5%;margin-bottom:clamp(3rem,5vw,4.75rem);padding:clamp(2.2rem,4.1vw,3.75rem);border-radius:16px;background:var(--pale)}
+.consultation .eyebrow{gap:.7rem;margin-bottom:.85rem;letter-spacing:.13em}
+.consultation .eyebrow::before{display:none}
+.consultation .eyebrow .icon{width:1.8rem;height:1.8rem;stroke-width:1.4}
+.consultation p:not(.eyebrow){max-width:61ch;text-wrap:pretty}
+.consultation p+p:not(.eyebrow){margin-top:.5rem}
+.consultation strong{color:var(--ink);font-weight:600}
+.consultation .actions{gap:.75rem}
 
 /* Questions */
 .faq .wrap{max-width:830px}
@@ -193,7 +202,6 @@ dialog .btn{flex:auto;font-size:.935rem;padding:13px 14px}
   .modes{font-size:.84rem;gap:.9rem}
   .modes span + span{padding-left:.9rem}
   .grid{grid-template-columns:repeat(2,1fr);gap:16px}
-  .service.tax{grid-column:1/-1}
   .service:last-of-type:nth-of-type(3){grid-column:1/-1}
   .special{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
   .special span{grid-column:2}
@@ -228,6 +236,11 @@ dialog .btn{flex:auto;font-size:.935rem;padding:13px 14px}
   h2{font-size:clamp(2.1rem,7.5vw,2.45rem)}
   .sec-head{margin-bottom:1.7rem}
   .grid,.split,.invitation{grid-template-columns:1fr}
+  .consultation{padding:1.55rem 1.35rem;gap:1.5rem;margin-bottom:2.7rem}
+  .consultation .eyebrow{letter-spacing:.08em;font-size:.72rem;gap:.55rem}
+  .consultation h2{text-wrap:balance}
+  .consultation p:not(.eyebrow){font-size:1rem}
+  .consultation .btn{padding-inline:.75rem}
   .split{gap:2.25rem}
   .scene,.specialty .scene{height:auto;min-height:0;aspect-ratio:1.55;max-height:none}
   .service{padding:1.45rem}
