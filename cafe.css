@@ -70,6 +70,7 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .sec-head{text-align:center;margin-bottom:clamp(2.1rem,3vw,3rem)}
 .sec-head .eyebrow{justify-content:center;margin-bottom:.8rem}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.service.tax{grid-column:2}
 .service{display:flex;position:relative;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:var(--white);padding:clamp(1.45rem,2.3vw,2.1rem);transition:box-shadow .22s,transform .22s,border-color .22s}
 .service>.icon,dialog>.icon{width:37px;height:37px;color:#a56a24;stroke-width:1.32;margin-bottom:1.15rem}
 .service h3{font-size:clamp(1.4rem,1.85vw,1.7rem)}
@@ -192,6 +193,7 @@ dialog .btn{flex:auto;font-size:.935rem;padding:13px 14px}
   .modes{font-size:.84rem;gap:.9rem}
   .modes span + span{padding-left:.9rem}
   .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .service.tax{grid-column:1/-1}
   .service:last-of-type:nth-of-type(3){grid-column:1/-1}
   .special{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
   .special span{grid-column:2}
