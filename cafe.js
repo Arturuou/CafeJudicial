@@ -26,6 +26,32 @@
   });
   matchMedia('(max-width: 980px)').addEventListener('change', () => setMenu(false));
 
+  // The full announcement stays in normal flow. Only its contents move,
+  // so collapsing it cannot shift an anchor or cause a scroll feedback loop.
+  const header = $('.site-head');
+  const launch = $('.launch');
+  const bar = $('.launch-bar');
+  let foldRange = 0;
+  let lastFold = -1;
+  function measureHeader() {
+    if (bar) {
+      document.documentElement.style.setProperty('--bar-height', bar.offsetHeight + 'px');
+      if (launch) foldRange = Math.max(1, launch.offsetHeight - bar.offsetHeight);
+    }
+  }
+  function foldLaunch() {
+    if (!launch || !foldRange) return;
+    const fold = Math.max(0, Math.min(1, window.scrollY / foldRange));
+    if (fold === lastFold) return;
+    lastFold = fold;
+    launch.style.setProperty('--fold', fold);
+    launch.classList.toggle('folded', fold >= 0.85);
+    bar.setAttribute('aria-hidden', String(fold < 0.85));
+    bar.style.opacity = Math.max(0, Math.min(1, (fold - 0.74) / 0.26));
+  }
+  measureHeader();
+  foldLaunch();
+
   // Keep links shared from the previous website useful.
   const legacy = {top:'inicio','que-es':'inicio',areas:'servicios',faq:'preguntas',
     enfoque:'proceso',cobertura:'servicios',paquetes:'servicios',popup:'cafeterias'};
@@ -41,7 +67,8 @@
   const sections = navLinks.map(a => document.getElementById(a.hash.slice(1)));
   let scheduled = false;
   function updateCurrent() {
-    const offset = $('.site-head').offsetHeight + 34;
+    foldLaunch();
+    const offset = header.getBoundingClientRect().bottom + 34;
     let active = -1;
     sections.forEach((section, i) => {
       if (section && section.getBoundingClientRect().top <= offset) active = i;
@@ -58,7 +85,17 @@
     scheduled = true;
   };
   addEventListener('scroll', refresh, {passive: true});
-  addEventListener('resize', refresh);
+  function resizeHeader() {
+    measureHeader();
+    refresh();
+  }
+  addEventListener('resize', resizeHeader);
+  addEventListener('pageshow', resizeHeader);
+  if (bar && 'ResizeObserver' in window) {
+    const observer = new ResizeObserver(resizeHeader);
+    observer.observe(bar);
+    if (launch) observer.observe(launch);
+  }
   refresh();
 
   $$('[data-dialog]').forEach(button => {
