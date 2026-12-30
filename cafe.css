@@ -121,6 +121,30 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .consultation strong{color:var(--ink);font-weight:600}
 .consultation .actions{gap:.75rem}
 
+/* Dirección jurídica */
+.legal-profile{
+  display:flex;align-items:center;justify-content:center;gap:clamp(1.6rem,3vw,2.6rem);
+  margin:0 0 clamp(3.4rem,5.7vw,5.25rem);scroll-margin-top:1.6rem
+}
+.legal-portrait{
+  flex:none;width:clamp(8.5rem,12.4vw,10.5rem);aspect-ratio:1;
+  border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#f7efe2,#e3ceb1);
+  outline:1px solid #d7ba8d;outline-offset:5px
+}
+.legal-portrait img{width:100%;margin-top:6%;filter:saturate(.65) sepia(.23) contrast(1.04)}
+.legal-profile .eyebrow{margin-bottom:.44rem;letter-spacing:.15em;gap:.7rem}
+.legal-profile h3{font-size:clamp(1.9rem,2.85vw,2.65rem);letter-spacing:-.035em;line-height:1.15}
+.legal-degree{color:var(--muted);margin-top:.46rem;line-height:1.5;text-wrap:balance}
+.legal-degree span{color:var(--ochre);margin:0 .18em}
+@media(max-width:640px){
+  .legal-profile{flex-direction:column;gap:1.45rem;text-align:center;margin-bottom:3rem}
+  .legal-profile .eyebrow{justify-content:center}
+  .legal-profile .eyebrow::after{content:"";width:27px;height:1px;background:var(--gold)}
+  .legal-profile h3{font-size:clamp(1.62rem,7.4vw,2rem)}
+  .legal-degree{font-size:.95rem}
+  .legal-degree span{display:block;font-size:0}
+}
+
 /* Questions */
 .faq .wrap{max-width:830px}
 details{border-top:1px solid #dbcebd}
